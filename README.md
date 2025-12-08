@@ -1,1 +1,1 @@
-# CallSleuth---A-Binary-Reversal-Tool
+# CallSleuth: A Binary Reversal Tool
