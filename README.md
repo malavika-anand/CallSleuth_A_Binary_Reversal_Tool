@@ -13,18 +13,18 @@ It is designed for students, reverse engineers, and anyone exploring program str
 
 ## Features:
 1. **Static Call Graph Extraction** supports:
-  - C Source files via built-in paarser
-  - Binaries through `angr`'s CGF
+   - C Source files via built-in paarser
+   - Binaries through `angr`'s CGF
   It then produces a clean and accurate call graph. 
 
 2. **Interactive Graph with Semantic Colors**
-  Each function node is colored based on its type. 
-  - Recursive Function: Red
-  - SCC Cycle: Orange
-  - Dead Function (Available only in C mode): Gray
-  - High Fan-Outs: Yellow
-  - PLT/Library Call: Cyan
-  - Normal Function: Blue
+   Each function node is colored based on its type. 
+   - Recursive Function: Red
+   - SCC Cycle: Orange
+   - Dead Function (Available only in C mode): Gray
+   - High Fan-Outs: Yellow
+   - PLT/Library Call: Cyan
+   - Normal Function: Blue
 
 3. **Pseudocode on Click**
    Click any function in the HTML graph to display:
@@ -53,18 +53,18 @@ It is designed for students, reverse engineers, and anyone exploring program str
      `sudo apt install graphviz`
 
 ## Steps to Run the Tool:
-**Step 1: Compile the same C files**
+**Step 1: Compile the same C files:**
 Example files are located in `examples/`
 
-- Windows/MinGW:
-  `gcc examples/<file_name>.c -o examples/<file_name>.exe`
+ - Windows/MinGW:
+   `gcc examples/<file_name>.c -o examples/<file_name>.exe`
   
-- Linux/Mac:
-  `gcc examples/<file_name>.c -o examples/<file_name>`
+ - Linux/Mac:
+   `gcc examples/<file_name>.c -o examples/<file_name>`
 
 **Step 2: Run CallSleuth on a Binary**
-- Generate an interactive HTML view
-  `python callsleuth/main.py examples/<file_name>.exe --binary --clean -o <file_name>.html`
+ - Generate an interactive HTML view
+   `python callsleuth/main.py examples/<file_name>.exe --binary --clean -o <file_name>.html`
 
 **Step 3: Open your Graph**
 Results will appear under
@@ -77,7 +77,7 @@ Open the HTML file in your browser and drag, zoom, click nodes to view pseudocod
 1. Analyze C source directly
    `python callsleuth/main.py examples/<file_name>.c -o  <file_name>.html`
 
-**References:**
+## References:
 1. ChatGPT: (https://chatgpt.com/share/69377e52-bd18-800b-a60b-c6283e79ffb2)
 2. `angr`: (https://angr.io)
 3. GraphViz: (https://graphviz.org)
