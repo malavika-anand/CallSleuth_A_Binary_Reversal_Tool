@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CallSleuth Visualization</title>
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: black;
+    overflow: hidden;
+    font-family: Helvetica, sans-serif;
+}
+
+/* MAIN LAYOUT */
+#container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+/* HEADER */
+#header {
+    height: 60px;
+    background-color: #222;
+    border-bottom: 2px solid #444;
+    padding: 10px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+}
+
+#legend span {
+    margin-right: 12px;
+}
+
+/* BODY */
+#main {
+    display: flex;
+    width: 100%;
+    height: calc(100% - 60px);
+}
+
+/* LEFT GRAPH AREA */
+#graphPane {
+    width: 55%;
+    height: 100%;
+    border-right: 2px solid #444;
+}
+
+/* PyVis container override */
+#graphPane > div {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* RIGHT PSEUDOCODE PANEL */
+#codePane {
+    width: 45%;
+    height: 100%;
+    color: white;
+    padding: 20px;
+    overflow-y: scroll;
+    white-space: pre-wrap;
+    font-family: Menlo, monospace;
+    background-color: #111;
+}
+
+#codePane h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #444;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+    <!-- HEADER -->
+    <div id="header">
+        <div id="headerTitle">CallSleuth — Analyzing: basic.exe</div>
+
+        <div id="legend">
+            <span style="color: lightblue;">■ normal</span>
+            <span style="color: red;">■ recursive</span>
+            <span style="color: orange;">■ SCC</span>
+            <span style="color: yellow;">■ high fan-out</span>
+            <span style="color: gray;">■ dead</span>
+            <span style="color: cyan;">■ external</span>
+        </div>
+    </div>
+
+    <!-- MAIN SPLIT PANE -->
+    <div id="main">
+        <div id="graphPane">
+            
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        
+        </div>
+
+        <div id="codePane">
+            <h2>Function Viewer</h2>
+            <div id="codeText">Click a node to view pseudocode or disassembly.</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+var functionData = {"__tmainCRTStartup": {"category": "high_fanout", "pseudocode": "extern unsigned long long __mingw_oldexcpt_handler;\nextern char __native_startup_lock;\nextern unsigned int __native_startup_state;\nextern unsigned long long __xc_a;\nextern unsigned long long __xc_z;\nextern unsigned long long __xi_a;\nextern unsigned long long __xi_z;\nextern unsigned int argc;\nextern struct_0 *argv;\nextern unsigned long long envp;\nextern unsigned int has_cctor;\nextern unsigned int mainret;\nextern unsigned int managedapp;\n\nlong long __tmainCRTStartup()\n{\n    unsigned long v1;  // gs\n    unsigned long v2;  // 4101\n    unsigned int v3;  // edi\n    unsigned long long v4;  // rdi\n    void* *v5;  // rax\n    unsigned long long *v6;  // r12\n    unsigned long long v7;  // rdi\n    void* v8;  // rbx\n    void* v9;  // rbx\n    unsigned long long v10;  // rsi\n    unsigned long long v11;  // rax\n    unsigned long v12;  // rdi\n    void* v13;  // rbx\n    void* *v15;  // rdi\n    void* *v16;  // rdi\n    unsigned long long *v17;  // rax\n\n    while (true)\n    {\n        v2 = InterlockedCompareExchange64(&__native_startup_lock, *((long long *)(*((long long *)(48 + v1)) + 8)), 0);\n        if (!v2)\n        {\n            v3 = 0;\n            break;\n        }\n        else if (*((long long *)(*((long long *)(48 + v1)) + 8)) != (0 == v2 ? 0 : v2))\n        {\n            ::kernel32.dll::Sleep(1000);\n        }\n        else\n        {\n            v3 = 1;\n            break;\n        }\n    }\n    if (__native_startup_state != 1)\n    {\n        if (__native_startup_state)\n        {\n            has_cctor = 1;\n            if (__native_startup_state == 1)\n                goto LABEL_140001374;\n        }\n        else\n        {\n            __native_startup_state = 1;\n            _initterm(&__xi_a, &__xi_z);\n            if (__native_startup_state == 1)\n            {\nLABEL_140001374:\n                _initterm(&__xc_a, &__xc_z);\n                __native_startup_state = 2;\n            }\n        }\n        if (!v3)\n            InterlockedExchange64(&__native_startup_lock, 0);\n        __dyn_tls_init(0, 2, 0);\n        _pei386_runtime_relocator();\n        __mingw_oldexcpt_handler = ::kernel32.dll::SetUnhandledExceptionFilter(_gnu_exception_handler);\n        _set_invalid_parameter_handler(__mingw_invalidParameterHandler, &__mingw_oldexcpt_handler);\n        fpreset(__mingw_invalidParameterHandler, &__mingw_oldexcpt_handler);\n        v4 = (argc + 1) * 8;\n        v5 = malloc(v4);\n        v6 = argv;\n        if (argc > 0)\n        {\n            v7 = v4 - 8;\n            v8 = 0;\n            do\n            {\n                v9 = v8;\n                v10 = strlen(*((long long *)(v6 + v9))) + 1;\n                v11 = malloc(v10);\n                *((unsigned long long *)(v12 + (char *)v9)) = v11;\n                v13 = v9 + 8;\n                memcpy(v11, *((long long *)(v6 + v9)), v10);\n                v8 = v13;\n            } while (v7 != v8);\n            v15 = v7 + v12;\n        }\n        else\n        {\n            v12 = v5;\n            v15 = v16;\n        }\n        *(v15) = 0;\n        argv = v12;\n        __main();\n        v17 = __p___initenv();\n        *(v17) = envp;\n        mainret = main(argc, argv, envp);\n        if (managedapp)\n        {\n            if (has_cctor)\n                return mainret;\n            _cexit();\n            return mainret;\n        }\n        exit(mainret);\n    }\n    _amsg_exit(31);\n    return WinMainCRTStartup(31);\n}\n", "is_external": false}, "WinMainCRTStartup": {"category": "normal", "pseudocode": "extern unsigned int __mingw_app_type;\n\nunsigned long long WinMainCRTStartup()\n{\n    __mingw_app_type = 1;\n    return __tmainCRTStartup();\n}\n", "is_external": false}, "mainCRTStartup": {"category": "normal", "pseudocode": "extern unsigned int __mingw_app_type;\n\nunsigned long long mainCRTStartup()\n{\n    __mingw_app_type = 0;\n    return __tmainCRTStartup();\n}\n", "is_external": false}, "foo": {"category": "normal", "pseudocode": "long long foo()\n{\n    printf(\"foo\\n\");\n    return bar(\"foo\\n\");\n}\n", "is_external": false}, "bar": {"category": "normal", "pseudocode": "long long bar()\n{\n    return printf(\"bar\\n\");\n}\n", "is_external": false}, "baz": {"category": "normal", "pseudocode": "unsigned long long baz()\n{\n    printf(\"baz\\n\");\n    foo();\n    return bar();\n}\n", "is_external": false}, "main": {"category": "normal", "pseudocode": "unsigned int main()\n{\n    __main();\n    baz();\n    return 0;\n}\n", "is_external": false}, "__main": {"category": "normal", "pseudocode": "extern unsigned int initialized;\n\nunsigned long long __main()\n{\n    unsigned long long v1;  // rax\n\n    v1 = initialized;\n    if (!(unsigned int)v1)\n    {\n        initialized = 1;\n        return __do_global_ctors();\n    }\n    return v1;\n}\n", "is_external": false}, "fpreset": {"category": "normal", "pseudocode": "void fpreset()\n{\n    [D] amd64g_dirtyhelper_FINIT([D] unsupported_<class 'pyvex.expr.GSPTR'>())\n    return;\n}\n", "is_external": false}, "__report_error": {"category": "normal", "pseudocode": "int __report_error()\n{\n    unsigned long long v0;  // [bp-0x20]\n    unsigned long long v1;  // [bp-0x10]\n    unsigned long long v2;  // [bp-0x8]\n    unsigned long long v4;  // [bp+0x18]\n    unsigned long long v5;  // [bp+0x20]\n    unsigned long long v6;  // rsi\n    unsigned long long v7;  // rbx\n    unsigned long long v8;  // r8\n    unsigned long long v9;  // r9\n    unsigned long long v11;  // rcx\n    unsigned long long v12;  // rcx\n\n    v2 = v6;\n    v1 = v7;\n    v4 = v8;\n    v5 = v9;\n    v0 = &vvar_15{r32|8b};\n    fwrite(\"Mingw-w64 runtime failure:\\n\", 1, 27, __acrt_iob_func(2));\n    v11 = __acrt_iob_func(2);\n    vfprintf(v11, v12, v0);\n    abort(v11, v12, v0);\n    mark_section_writable();\n    return;\n}\n", "is_external": false}, "mark_section_writable": {"category": "normal", "pseudocode": "typedef struct struct_2 {\n    unsigned int field_0;\n    char padding_4[4];\n    unsigned long long field_8;\n    unsigned long long field_10;\n    char padding_18[8];\n    struct struct_3 *field_20;\n} struct_2;\n\ntypedef struct struct_3 {\n    char padding_0[8];\n    unsigned int field_8;\n    unsigned int field_c;\n} struct_3;\n\nextern struct_4 *__imp_VirtualProtect;\nextern unsigned int maxSections;\nextern struct_1 *the_secs;\n\nunsigned long long mark_section_writable(struct_2 *a0)\n{\n    int v0;  // [bp-0x48]\n    int v1;  // [bp-0x30]\n    char v2;  // [bp-0x24]\n    unsigned long v4;  // rsi\n    struct_2 *v5;  // rbx\n    unsigned int v6;  // r9d\n    unsigned long long v7;  // rax\n    unsigned long v8;  // r8\n    unsigned int v9[4];  // rdi\n    struct_2 *v10;  // rax\n    unsigned long long v11;  // rax\n    void* v12;  // rcx\n    unsigned long long v13;  // rax\n    unsigned long long v14;  // rdx\n    struct_2 *v16;  // rdx\n\n    v4 = maxSections;\n    v5 = a0;\n    if (maxSections > 0)\n    {\n        v6 = 0;\n        v7 = &the_secs->field_18;\n        do\n        {\n            v8 = *((long long *)v7);\n            if (v5 >= *((long long *)v7) && v5 < *((long long *)v7) + *((int *)(*((long long *)(v7 + 8)) + 8)))\n                return v7;\n        } while ((v6 += 1, v7 += 40, v6 != maxSections));\n    }\n    while (true)\n    {\n        v9 = __mingw_GetSectionForAddress(v5);\n        if (!v9)\n        {\n            v16 = v5;\n            __report_error(\"Address %p has no image-section\", v5);\n            return _pei386_runtime_relocator(\"Address %p has no image-section\", v5);\n        }\n        v5 = v4 * 40;\n        v10 = the_secs + v5;\n        v10->field_20 = v9;\n        v10->field_0 = 0;\n        v11 = _GetPEImageBase();\n        v12 = v11 + v9[3];\n        *((unsigned long long *)(the_secs + v5 + 24)) = v11 + v9[3];\n        if (!::kernel32.dll::VirtualQuery(v12, &v0, 0x30))\n        {\n            __report_error(\"  VirtualQuery failed for %d bytes at address %p\", v9[2], *((long long *)(the_secs + v5 + 24)));\n            v16 = v5;\n            __report_error(\"Address %p has no image-section\", v5);\n            return _pei386_runtime_relocator(\"Address %p has no image-section\", v5);\n        }\n        v13 = *((int *)&v2);\n        if (!((unsigned int)(v13 - 4) & 4294967291))\n        {\n            maxSections = maxSections + 1;\n            return v13;\n        }\n        if (!((unsigned int)(v13 - 64) & 4294967231))\n        {\n            maxSections = maxSections + 1;\n            return v13;\n        }\n        v14 = (long long)v1;\n        v5 += the_secs;\n        v5->field_8 = (long long)v0;\n        v5->field_10 = v14;\n        v13 = __imp_VirtualProtect();\n        if ((unsigned int)v13)\n        {\n            maxSections = maxSections + 1;\n            return v13;\n        }\n        __report_error(\"  VirtualProtect failed with code 0x%x\", ::kernel32.dll::GetLastError() & 4294967295);\n        v4 = 0;\n    }\n}\n", "is_external": false}, "_pei386_runtime_relocator": {"category": "normal", "pseudocode": "typedef struct struct_0 {\n    unsigned int field_0;\n    char padding_4[4];\n    unsigned long long field_8;\n    unsigned long long field_10;\n} struct_0;\n\nextern char __RUNTIME_PSEUDO_RELOC_LIST_END__;\nextern unsigned int g_1400070a0;\nextern unsigned int maxSections;\nextern unsigned long long the_secs;\n\nlong long _pei386_runtime_relocator(long long a0)\n{\n    char v0;  // [bp-0x88]\n    struct_0 *v4;  // rax\n    unsigned int v5[6];  // rbx\n    struct_0 *v6;  // rax\n\n    if (!g_1400070a0)\n    {\n        g_1400070a0 = 1;\n        __mingw_GetSectionCount();\n        v5 = &__RUNTIME_PSEUDO_RELOC_LIST_END__;\n        vvar_200{r48|8b} = &(&v0)[-1 * ___chkstk_ms()];\n        maxSections = 0;\n        the_secs = vvar_200{r48|8b} + 48;\n        v6 = 0;\n        return 0;\n    }\n    return v4;\n}\n", "is_external": false}, "__mingw_GetSectionForAddress": {"category": "normal", "pseudocode": "typedef struct struct_0 {\n    unsigned int field_0;\n    char padding_4[2];\n    unsigned short field_6;\n    char padding_8[12];\n    unsigned short field_14;\n    char padding_16[2];\n    unsigned short field_18;\n} struct_0;\n\nextern char g_140000000;\nextern char g_14000003c;\n\nlong long __mingw_GetSectionForAddress()\n{\n    struct_0 *v1;  // r8\n    unsigned long long v2;  // rcx\n    unsigned long long v3;  // rcx\n    unsigned int v4[10];  // rax\n    unsigned int v5;  // r8d\n    unsigned int v6[10];  // rax\n    unsigned int v7[10];  // rax\n    unsigned long v8;  // r8\n\n    if (*((short *)&g_140000000) != 23117)\n        return 0;\n    v1 = &(&g_140000000)[*((int *)&g_14000003c)];\n    if (v1->field_0 != 17744)\n    {\n        return 0;\n    }\n    else if (v1->field_18 != 523)\n    {\n        return 0;\n    }\n    else\n    {\n        v3 = v2 - &g_140000000;\n        v4 = 24 + (char *)v1 + v1->field_14;\n        v5 = v1->field_6;\n        if (!(unsigned short)v5)\n            return 0;\n        v6 = v4;\n        while (true)\n        {\n            v7 = v6;\n            v8 = v7[3];\n            if (v3 >= v8 && v3 < (unsigned int)v8 + v7[2])\n                return v7;\n            v6 = v7 + 1;\n            if (v6 == &v4[1 + v5 + 10])\n                return 0;\n        }\n    }\n}\n", "is_external": false}, "__mingw_GetSectionCount": {"category": "normal", "pseudocode": "typedef struct struct_0 {\n    unsigned int field_0;\n    char padding_4[2];\n    unsigned short field_6;\n    char padding_8[16];\n    unsigned short field_18;\n} struct_0;\n\nextern char g_140000000;\nextern char g_14000003c;\n\nlong long __mingw_GetSectionCount()\n{\n    struct_0 *v1;  // rax\n\n    if (*((short *)&g_140000000) != 23117)\n        return 0;\n    v1 = &(&g_140000000)[*((int *)&g_14000003c)];\n    if (v1->field_0 != 17744)\n    {\n        return 0;\n    }\n    else if (v1->field_18 != 523)\n    {\n        return 0;\n    }\n    else\n    {\n        return v1->field_6;\n    }\n}\n", "is_external": false}, "_GetPEImageBase": {"category": "normal", "pseudocode": "typedef struct struct_0 {\n    unsigned int field_0;\n    char padding_4[20];\n    unsigned short field_18;\n} struct_0;\n\nextern char g_140000000;\nextern char g_14000003c;\n\nvoid* _GetPEImageBase()\n{\n    struct_0 *v1;  // rcx\n\n    if (*((short *)&g_140000000) != 23117)\n        return 0;\n    v1 = &(&g_140000000)[*((int *)&g_14000003c)];\n    if (v1->field_0 != 17744)\n    {\n        return 0;\n    }\n    else if (v1->field_18 == 523)\n    {\n        return &g_140000000;\n    }\n    else\n    {\n        return 0;\n    }\n}\n", "is_external": false}, "___chkstk_ms": {"category": "normal", "pseudocode": "unsigned long long ___chkstk_ms()\n{\n    unsigned long v0;  // [bp+0x8]\n    char v1[8];  // rcx\n    unsigned long long v2;  // rax\n    unsigned long long v3;  // rax\n\n    v1 = &v0;\n    v3 = v2;\n    if (v3 >= 0x1000)\n    {\n        do\n        {\n            v1 += 0x200;\n            *(v1) = *(v1);\n            v3 -= 0x1000;\n        } while (v3 > 0x1000);\n    }\n    *((long long *)&v1[-1 * v3]) = *((long long *)&v1[-1 * v3]);\n    return v2;\n}\n", "is_external": false}, "vfprintf": {"category": "normal", "pseudocode": "void vfprintf(unsigned long long a0, unsigned long long a1, unsigned long long a2)\n{\n    __stdio_common_vfprintf(36, a0, a1, 0, a2);\n    return;\n}\n", "is_external": false}, "printf": {"category": "normal", "pseudocode": "void printf(unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)\n{\n    char *v0;  // [bp-0x20]\n    unsigned long long v2;  // [bp+0x10]\n    unsigned long long v3;  // [bp+0x18]\n    unsigned long long v4;  // [bp+0x20]\n\n    v2 = a1;\n    v3 = a2;\n    v4 = a3;\n    v0 = &v2;\n    __stdio_common_vfprintf(36, __acrt_iob_func(1), a0, 0, &v2);\n    return;\n}\n", "is_external": false}, "fprintf": {"category": "normal", "pseudocode": "long long fprintf(unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)\n{\n    char *v0;  // [bp-0x10]\n    unsigned long long v2;  // [bp+0x18]\n    unsigned long long v3;  // [bp+0x20]\n\n    v2 = a2;\n    v3 = a3;\n    v0 = &v2;\n    return __stdio_common_vfprintf(36, a0, a1, 0, &v2);\n}\n", "is_external": false}, "__p___initenv": {"category": "normal", "pseudocode": "extern unsigned long long __imp___initenv;\n\nlong long __p___initenv()\n{\n    return __imp___initenv;\n}\n", "is_external": false}, "_amsg_exit": {"category": "normal", "pseudocode": "long long _amsg_exit(unsigned int a0, unsigned long a1, unsigned long a2, unsigned long long a3)\n{\n    unsigned long long v0;  // [bp-0x8]\n    unsigned long long v2;  // rbx\n\n    v0 = v2;\n    fprintf(__acrt_iob_func(2), \"runtime error %d\\n\", a0, a3);\n    _exit(255);\n    return __getmainargs(255);\n}\n", "is_external": false}, "__getmainargs": {"category": "normal", "pseudocode": "long long __getmainargs(long long a0, long long a1, long long a2, long long a3)\n{\n    char v1;  // [bp+0x28]\n    unsigned long v2;  // rcx\n\n    _initialize_narrow_environment();\n    v2 = 2 - (a3 < 1);\n    _configure_narrow_argv(v2);\n    *((int *)a0) = *((int *)__p___argc(v2));\n    *((long long *)a1) = *((long long *)__p___argv());\n    *((long long *)a2) = *((long long *)__p__environ());\n    _set_new_mode(*((int *)*((long long *)&v1)));\n    return 0;\n}\n", "is_external": false}, "strlen": {"category": "normal", "pseudocode": "void strlen()\n{\n    ::kernel32.dll::strlen();\n    return;\n}\n", "is_external": false}, "__acrt_iob_func": {"category": "normal", "pseudocode": "void __acrt_iob_func()\n{\n    ::kernel32.dll::__acrt_iob_func();\n    return;\n}\n", "is_external": false}, "__stdio_common_vfprintf": {"category": "normal", "pseudocode": "long long __stdio_common_vfprintf(long long a0, long long a1, long long a2, long long a3)\n{\n    return ::kernel32.dll::__stdio_common_vfprintf();\n}\n", "is_external": false}, "fwrite": {"category": "normal", "pseudocode": "void fwrite()\n{\n    ::kernel32.dll::fwrite();\n    return;\n}\n", "is_external": false}, "__p___argc": {"category": "normal", "pseudocode": "void __p___argc()\n{\n    ::kernel32.dll::__p___argc();\n    return;\n}\n", "is_external": false}, "__p___argv": {"category": "normal", "pseudocode": "void __p___argv()\n{\n    ::kernel32.dll::__p___argv();\n    return;\n}\n", "is_external": false}, "_cexit": {"category": "normal", "pseudocode": "void _cexit()\n{\n    ::kernel32.dll::_cexit();\n    return;\n}\n", "is_external": false}, "_configure_narrow_argv": {"category": "normal", "pseudocode": "void _configure_narrow_argv()\n{\n    ::kernel32.dll::_configure_narrow_argv();\n    return;\n}\n", "is_external": false}, "_exit": {"category": "normal", "pseudocode": "void _exit()\n{\n    ::kernel32.dll::_exit();\n    return;\n}\n", "is_external": false}, "_initialize_narrow_environment": {"category": "normal", "pseudocode": "void _initialize_narrow_environment()\n{\n    ::kernel32.dll::_initialize_narrow_environment();\n    return;\n}\n", "is_external": false}, "_initterm": {"category": "normal", "pseudocode": "void _initterm()\n{\n    ::kernel32.dll::_initterm();\n    return;\n}\n", "is_external": false}, "_set_invalid_parameter_handler": {"category": "normal", "pseudocode": "void _set_invalid_parameter_handler()\n{\n    ::kernel32.dll::_set_invalid_parameter_handler();\n    return;\n}\n", "is_external": false}, "abort": {"category": "normal", "pseudocode": "void abort()\n{\n    ::kernel32.dll::abort();\n    return;\n}\n", "is_external": false}, "exit": {"category": "normal", "pseudocode": "void exit()\n{\n    ::kernel32.dll::exit();\n    return;\n}\n", "is_external": false}, "memcpy": {"category": "normal", "pseudocode": "void memcpy()\n{\n    ::kernel32.dll::memcpy();\n    return;\n}\n", "is_external": false}, "_set_new_mode": {"category": "normal", "pseudocode": "void _set_new_mode()\n{\n    ::kernel32.dll::_set_new_mode();\n    return;\n}\n", "is_external": false}, "malloc": {"category": "normal", "pseudocode": "void malloc()\n{\n    ::kernel32.dll::malloc();\n    return;\n}\n", "is_external": false}, "__p__environ": {"category": "normal", "pseudocode": "void __p__environ()\n{\n    ::kernel32.dll::__p__environ();\n    return;\n}\n", "is_external": false}, "VirtualQuery": {"category": "normal", "pseudocode": "typedef struct MEMORY_BASIC_INFORMATION {\n    void* BaseAddress;\n    void* AllocationBase;\n    unsigned int AllocationProtect;\n    char padding_14[4];\n    UIntPtr RegionSize;\n    unsigned int State;\n    unsigned int Protect;\n    unsigned int Type;\n} MEMORY_BASIC_INFORMATION;\n\nUIntPtr VirtualQuery(void* a0, MEMORY_BASIC_INFORMATION *a1, UIntPtr a2)\n{\n    return ::kernel32.dll::VirtualQuery(a0, a1, a2);\n}\n", "is_external": false}, "VirtualProtect": {"category": "normal", "pseudocode": "int VirtualProtect(void* a0, UIntPtr a1, unsigned int a2, unsigned int *a3)\n{\n    return ::kernel32.dll::VirtualProtect(a0, a1, a2, a3);\n}\n", "is_external": false}, "Sleep": {"category": "normal", "pseudocode": "void Sleep(unsigned int a0)\n{\n    ::kernel32.dll::Sleep(a0);\n    return;\n}\n", "is_external": false}, "SetUnhandledExceptionFilter": {"category": "normal", "pseudocode": "void* SetUnhandledExceptionFilter(void* a0)\n{\n    return ::kernel32.dll::SetUnhandledExceptionFilter(a0);\n}\n", "is_external": false}, "GetLastError": {"category": "normal", "pseudocode": "int GetLastError()\n{\n    return ::kernel32.dll::GetLastError();\n}\n", "is_external": false}, "UnresolvableCallTarget": {"category": "external", "pseudocode": "<no pseudocode>", "is_external": true}};
+
+setTimeout(function () {
+    if (typeof network !== "undefined") {
+        network.on("click", function (params) {
+            if (!params.nodes || params.nodes.length === 0) return;
+
+            var id = params.nodes[0];
+            var info = functionData[id];
+            if (!info) return;
+
+            document.getElementById("codeText").textContent = info.pseudocode;
+        });
+    }
+}, 500);
+</script>
+
+<script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 100%;
+                 background-color: #000000;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "yellow", "id": "__tmainCRTStartup", "label": "__tmainCRTStartup", "physics": false, "shape": "box", "x": 301.04, "y": -587.5}, {"color": "lightblue", "id": "WinMainCRTStartup", "label": "WinMainCRTStartup", "physics": false, "shape": "box", "x": 73.611, "y": -625.0}, {"color": "lightblue", "id": "mainCRTStartup", "label": "mainCRTStartup", "physics": false, "shape": "box", "x": 73.611, "y": -550.0}, {"color": "lightblue", "id": "foo", "label": "foo", "physics": false, "shape": "box", "x": 1042.2, "y": -1041.7}, {"color": "lightblue", "id": "bar", "label": "bar", "physics": false, "shape": "box", "x": 1296.7, "y": -1094.4}, {"color": "lightblue", "id": "baz", "label": "baz", "physics": false, "shape": "box", "x": 807.99, "y": -1052.8}, {"color": "lightblue", "id": "main", "label": "main", "physics": false, "shape": "box", "x": 561.28, "y": -1030.6}, {"color": "lightblue", "id": "__main", "label": "__main", "physics": false, "shape": "box", "x": 807.99, "y": -977.78}, {"color": "lightblue", "id": "fpreset", "label": "fpreset", "physics": false, "shape": "box", "x": 561.28, "y": -250.0}, {"color": "lightblue", "id": "__report_error", "label": "__report_error", "physics": false, "shape": "box", "x": 1296.7, "y": -1544.4}, {"color": "lightblue", "id": "mark_section_writable", "label": "mark_section_writable", "physics": false, "shape": "box", "x": 1042.2, "y": -1394.4}, {"color": "lightblue", "id": "_pei386_runtime_relocator", "label": "_pei386_runtime_relocator", "physics": false, "shape": "box", "x": 807.99, "y": -1426.3999999999999}, {"color": "lightblue", "id": "__mingw_GetSectionForAddress", "label": "__mingw_GetSectionForAddress", "physics": false, "shape": "box", "x": 1296.7, "y": -1169.4}, {"color": "lightblue", "id": "__mingw_GetSectionCount", "label": "__mingw_GetSectionCount", "physics": false, "shape": "box", "x": 1042.2, "y": -1575.0}, {"color": "lightblue", "id": "_GetPEImageBase", "label": "_GetPEImageBase", "physics": false, "shape": "box", "x": 1296.7, "y": -1244.4}, {"color": "lightblue", "id": "___chkstk_ms", "label": "___chkstk_ms", "physics": false, "shape": "box", "x": 1042.2, "y": -1319.4}, {"color": "lightblue", "id": "vfprintf", "label": "vfprintf", "physics": false, "shape": "box", "x": 1494.8, "y": -1581.9}, {"color": "lightblue", "id": "printf", "label": "printf", "physics": false, "shape": "box", "x": 1494.8, "y": -1079.2}, {"color": "lightblue", "id": "fprintf", "label": "fprintf", "physics": false, "shape": "box", "x": 1494.8, "y": -1004.1999999999999}, {"color": "lightblue", "id": "__p___initenv", "label": "__p___initenv", "physics": false, "shape": "box", "x": 561.28, "y": -625.0}, {"color": "lightblue", "id": "_amsg_exit", "label": "_amsg_exit", "physics": false, "shape": "box", "x": 1296.7, "y": -913.89}, {"color": "lightblue", "id": "__getmainargs", "label": "__getmainargs", "physics": false, "shape": "box", "x": 73.611, "y": -850.0}, {"color": "lightblue", "id": "strlen", "label": "strlen", "physics": false, "shape": "box", "x": 561.28, "y": -25.0}, {"color": "lightblue", "id": "__acrt_iob_func", "label": "__acrt_iob_func", "physics": false, "shape": "box", "x": 1669.3999999999999, "y": -1041.7}, {"color": "lightblue", "id": "__stdio_common_vfprintf", "label": "__stdio_common_vfprintf", "physics": false, "shape": "box", "x": 1669.3999999999999, "y": -1116.7}, {"color": "lightblue", "id": "fwrite", "label": "fwrite", "physics": false, "shape": "box", "x": 1494.8, "y": -1431.9}, {"color": "lightblue", "id": "__p___argc", "label": "__p___argc", "physics": false, "shape": "box", "x": 301.04, "y": -1037.5}, {"color": "lightblue", "id": "__p___argv", "label": "__p___argv", "physics": false, "shape": "box", "x": 301.04, "y": -962.5}, {"color": "lightblue", "id": "_cexit", "label": "_cexit", "physics": false, "shape": "box", "x": 561.28, "y": -550.0}, {"color": "lightblue", "id": "_configure_narrow_argv", "label": "_configure_narrow_argv", "physics": false, "shape": "box", "x": 301.04, "y": -812.5}, {"color": "lightblue", "id": "_exit", "label": "_exit", "physics": false, "shape": "box", "x": 1494.8, "y": -929.1700000000001}, {"color": "lightblue", "id": "_initialize_narrow_environment", "label": "_initialize_narrow_environment", "physics": false, "shape": "box", "x": 301.04, "y": -737.5}, {"color": "lightblue", "id": "_initterm", "label": "_initterm", "physics": false, "shape": "box", "x": 561.28, "y": -475.0}, {"color": "lightblue", "id": "_set_invalid_parameter_handler", "label": "_set_invalid_parameter_handler", "physics": false, "shape": "box", "x": 561.28, "y": -400.0}, {"color": "lightblue", "id": "abort", "label": "abort", "physics": false, "shape": "box", "x": 1494.8, "y": -1506.9}, {"color": "lightblue", "id": "exit", "label": "exit", "physics": false, "shape": "box", "x": 561.28, "y": -325.0}, {"color": "lightblue", "id": "memcpy", "label": "memcpy", "physics": false, "shape": "box", "x": 561.28, "y": -100.0}, {"color": "lightblue", "id": "_set_new_mode", "label": "_set_new_mode", "physics": false, "shape": "box", "x": 301.04, "y": -662.5}, {"color": "lightblue", "id": "malloc", "label": "malloc", "physics": false, "shape": "box", "x": 561.28, "y": -175.0}, {"color": "lightblue", "id": "__p__environ", "label": "__p__environ", "physics": false, "shape": "box", "x": 301.04, "y": -887.5}, {"color": "lightblue", "id": "VirtualQuery", "label": "VirtualQuery", "physics": false, "shape": "box", "x": 1296.7, "y": -1319.4}, {"color": "lightblue", "id": "VirtualProtect", "label": "VirtualProtect", "physics": false, "shape": "box", "x": 1296.7, "y": -1469.4}, {"color": "lightblue", "id": "Sleep", "label": "Sleep", "physics": false, "shape": "box", "x": 561.28, "y": -775.0}, {"color": "lightblue", "id": "SetUnhandledExceptionFilter", "label": "SetUnhandledExceptionFilter", "physics": false, "shape": "box", "x": 561.28, "y": -850.0}, {"color": "lightblue", "id": "GetLastError", "label": "GetLastError", "physics": false, "shape": "box", "x": 1296.7, "y": -1394.4}, {"color": "cyan", "id": "UnresolvableCallTarget", "label": "UnresolvableCallTarget", "physics": false, "shape": "box", "x": 561.28, "y": -700.0}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "white", "from": "main", "to": "baz"}, {"arrows": "to", "color": "white", "from": "main", "to": "__main"}, {"arrows": "to", "color": "white", "from": "_amsg_exit", "to": "fprintf"}, {"arrows": "to", "color": "white", "from": "_amsg_exit", "to": "_exit"}, {"arrows": "to", "color": "white", "from": "_amsg_exit", "to": "__acrt_iob_func"}, {"arrows": "to", "color": "white", "from": "foo", "to": "bar"}, {"arrows": "to", "color": "white", "from": "foo", "to": "printf"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "VirtualQuery"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "_GetPEImageBase"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "__mingw_GetSectionForAddress"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "GetLastError"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "__report_error"}, {"arrows": "to", "color": "white", "from": "mark_section_writable", "to": "VirtualProtect"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "strlen"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "SetUnhandledExceptionFilter"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "_pei386_runtime_relocator"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "__main"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "Sleep"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "UnresolvableCallTarget"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "main"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "_amsg_exit"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "malloc"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "exit"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "fpreset"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "_set_invalid_parameter_handler"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "memcpy"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "__p___initenv"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "_initterm"}, {"arrows": "to", "color": "white", "from": "__tmainCRTStartup", "to": "_cexit"}, {"arrows": "to", "color": "white", "from": "bar", "to": "printf"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "__p___argc"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "_initialize_narrow_environment"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "_configure_narrow_argv"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "__p__environ"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "_set_new_mode"}, {"arrows": "to", "color": "white", "from": "__getmainargs", "to": "__p___argv"}, {"arrows": "to", "color": "white", "from": "baz", "to": "bar"}, {"arrows": "to", "color": "white", "from": "baz", "to": "printf"}, {"arrows": "to", "color": "white", "from": "baz", "to": "foo"}, {"arrows": "to", "color": "white", "from": "mainCRTStartup", "to": "__tmainCRTStartup"}, {"arrows": "to", "color": "white", "from": "__report_error", "to": "fwrite"}, {"arrows": "to", "color": "white", "from": "__report_error", "to": "abort"}, {"arrows": "to", "color": "white", "from": "__report_error", "to": "vfprintf"}, {"arrows": "to", "color": "white", "from": "__report_error", "to": "__acrt_iob_func"}, {"arrows": "to", "color": "white", "from": "vfprintf", "to": "__stdio_common_vfprintf"}, {"arrows": "to", "color": "white", "from": "_pei386_runtime_relocator", "to": "mark_section_writable"}, {"arrows": "to", "color": "white", "from": "_pei386_runtime_relocator", "to": "___chkstk_ms"}, {"arrows": "to", "color": "white", "from": "_pei386_runtime_relocator", "to": "__mingw_GetSectionCount"}, {"arrows": "to", "color": "white", "from": "_pei386_runtime_relocator", "to": "__report_error"}, {"arrows": "to", "color": "white", "from": "_pei386_runtime_relocator", "to": "VirtualProtect"}, {"arrows": "to", "color": "white", "from": "fprintf", "to": "__stdio_common_vfprintf"}, {"arrows": "to", "color": "white", "from": "printf", "to": "__stdio_common_vfprintf"}, {"arrows": "to", "color": "white", "from": "printf", "to": "__acrt_iob_func"}, {"arrows": "to", "color": "white", "from": "WinMainCRTStartup", "to": "__tmainCRTStartup"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": false,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
+
+</body>
+</html>
